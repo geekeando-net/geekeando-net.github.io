@@ -1,89 +1,146 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-// Asegúrate de añadir esta variable en Vercel
-const TURNSTILE_SECRET_KEY = import.meta.env.TURNSTILE_SECRET_KEY; 
+const ALLOWED_ORIGINS = new Set([
+    'https://geekeando.net',
+    'https://www.geekeando.net',
+    'http://localhost:4321',
+]);
+const MAX_NAME_LENGTH = 120;
+const MAX_EMAIL_LENGTH = 254;
+const MAX_MESSAGE_LENGTH = 5000;
+
+function jsonResponse(body: object, status: number, headers?: Headers) {
+    const responseHeaders = new Headers(headers);
+    responseHeaders.set('Content-Type', 'application/json; charset=utf-8');
+    return new Response(JSON.stringify(body), { status, headers: responseHeaders });
+}
+
+function isAllowedOrigin(request: Request) {
+    const origin = request.headers.get('origin');
+    if (!origin) return false;
+
+    try {
+        return ALLOWED_ORIGINS.has(new URL(origin).origin);
+    } catch {
+        return false;
+    }
+}
+
+function getCorsHeaders(origin: string) {
+    return new Headers({
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        Vary: 'Origin',
+    });
+}
+
+function escapeHtml(value: string) {
+    return value.replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+    })[character] ?? character);
+}
+
+export const OPTIONS: APIRoute = async ({ request }) => {
+    const origin = request.headers.get('origin');
+    if (!origin || !isAllowedOrigin(request)) {
+        return jsonResponse({ error: 'ORIGIN_NOT_ALLOWED' }, 403);
+    }
+
+    return new Response(null, { status: 204, headers: getCorsHeaders(origin) });
+};
 
 export const POST: APIRoute = async ({ request }) => {
     const origin = request.headers.get('origin');
-    const allowedOrigins = ['https://geekeando.net', 'https://pedrocarranza.com', 'http://localhost:4321'];
-    
-    const headers = new Headers();
-    if (origin && allowedOrigins.includes(origin)) {
-        headers.set('Access-Control-Allow-Origin', origin);
-        headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
-        headers.set('Access-Control-Allow-Headers', 'Content-Type');
+    if (!origin || !isAllowedOrigin(request)) {
+        return jsonResponse({ error: 'ORIGIN_NOT_ALLOWED' }, 403);
     }
 
-    if (request.method === 'OPTIONS') {
-        return new Response(null, { headers, status: 204 });
+    const headers = getCorsHeaders(origin);
+    if (!request.headers.get('content-type')?.startsWith('multipart/form-data')) {
+        return jsonResponse({ error: 'INVALID_CONTENT_TYPE' }, 415, headers);
+    }
+
+    const resendApiKey = import.meta.env.RESEND_API_KEY;
+    const turnstileSecretKey = import.meta.env.TURNSTILE_SECRET_KEY;
+    if (!resendApiKey || !turnstileSecretKey) {
+        console.error('Contact endpoint configuration is incomplete.');
+        return jsonResponse({ error: 'SERVICE_UNAVAILABLE' }, 503, headers);
     }
 
     try {
         const data = await request.formData();
-        const token = data.get('cf-turnstile-response') as string; // Token de Cloudflare
-        const name = data.get('name') as string;
-        const email = data.get('email') as string;
-        const message = data.get('message') as string;
+        const token = data.get('cf-turnstile-response');
+        const name = data.get('name');
+        const email = data.get('email');
+        const message = data.get('message');
+        const projectType = data.get('project_type');
         const isPriority = data.get('priority') === 'true';
 
-        // --- VALIDACIÓN DE CLOUDFLARE TURNSTILE ---
+        if (
+            typeof token !== 'string' ||
+            typeof name !== 'string' ||
+            typeof email !== 'string' ||
+            typeof message !== 'string' ||
+            !token ||
+            !name.trim() ||
+            name.length > MAX_NAME_LENGTH ||
+            !email ||
+            email.length > MAX_EMAIL_LENGTH ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+            !message.trim() ||
+            message.length > MAX_MESSAGE_LENGTH ||
+            (typeof projectType !== 'string' && projectType !== null)
+        ) {
+            return jsonResponse({ error: 'INVALID_INPUT' }, 400, headers);
+        }
+
         const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
             method: 'POST',
-            body: JSON.stringify({
-                secret: TURNSTILE_SECRET_KEY,
-                response: token,
-            }),
             headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ secret: turnstileSecretKey, response: token }),
         });
-
-        const outcome = await verifyResponse.json();
-
-        if (!outcome.success) {
-            return new Response(JSON.stringify({ error: "BOT_DETECTED" }), { 
-                status: 403, 
-                headers 
-            });
+        if (!verifyResponse.ok) {
+            console.error('Turnstile verification request failed.', { status: verifyResponse.status });
+            return jsonResponse({ error: 'VERIFICATION_UNAVAILABLE' }, 503, headers);
         }
-        // ------------------------------------------
 
-        const isFromGeekeando = origin?.includes('geekeando.net') || origin?.includes('localhost');
+        const outcome = await verifyResponse.json() as { success?: boolean };
+        if (!outcome.success) {
+            return jsonResponse({ error: 'BOT_DETECTED' }, 403, headers);
+        }
 
-        // 1. NOTIFICACIÓN PARA TI
-        const subjectAdmin = isFromGeekeando 
-            ? (isPriority ? `⚠️ [PRIORITY] Emergencia: ${name}` : `📩 [BLOG] Mensaje de ${name}`)
-            : `💼 [PORTAFOLIO] Contacto de ${name}`;
-
-        await resend.emails.send({
+        const resend = new Resend(resendApiKey);
+        const subject = isPriority
+            ? `[Geekeando] Uplink prioritario: ${name}`
+            : `[Geekeando] Nuevo contacto: ${name}`;
+        const adminResult = await resend.emails.send({
             from: 'Geekeando Lab <lab@geekeando.net>',
             to: 'lab@geekeando.net',
             replyTo: email,
-            subject: subjectAdmin,
-            html: `<strong>Origen:</strong> ${origin}<br><strong>De:</strong> ${name}<br><strong>Email:</strong> ${email}<br><br><strong>Mensaje:</strong><br>${message}`
+            subject,
+            html: `
+                <strong>Origen:</strong> ${escapeHtml(origin)}<br>
+                <strong>De:</strong> ${escapeHtml(name)}<br>
+                <strong>Email:</strong> ${escapeHtml(email)}<br>
+                <strong>Tipo:</strong> ${escapeHtml(projectType || 'General')}<br><br>
+                <strong>Mensaje:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}
+            `,
         });
 
-        // 2. AUTO-RESPONDER (Solo para Geekeando)
-        if (isFromGeekeando) {
-            await resend.emails.send({
-                from: 'Geekeando Lab <lab@geekeando.net>',
-                to: email,
-                subject: '>> [Geekeando Lab] Señal recibida',
-                html: `
-                    <div style="font-family: monospace; background: #000; color: #fff; padding: 20px; border: 1px solid #f59e0b;">
-                        <h2 style="color: #f59e0b;">HOLA ${name.toUpperCase()}</h2>
-                        <p>Tu transmisión ha sido recibida en nuestro núcleo de datos.</p>
-                        <p>Pedro revisará la información pronto.</p>
-                        <hr style="border: 1px dashed #f59e0b;">
-                        <p style="font-size: 10px;">ID Transmisión: ${Math.random().toString(36).substring(7).toUpperCase()}</p>
-                    </div>
-                `
-            });
+        if (adminResult.error) {
+            console.error('Resend rejected the contact notification.', adminResult.error);
+            return jsonResponse({ error: 'DELIVERY_FAILED' }, 502, headers);
         }
 
-        return new Response(JSON.stringify({ message: "OK" }), { status: 200, headers });
-
-    } catch (e) {
-        return new Response(JSON.stringify({ error: "SERVER_ERROR" }), { status: 500, headers });
+        return jsonResponse({ message: 'OK' }, 200, headers);
+    } catch (error) {
+        console.error('Contact endpoint failed.', error);
+        return jsonResponse({ error: 'SERVER_ERROR' }, 500, headers);
     }
 };

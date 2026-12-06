@@ -1,7 +1,7 @@
 const navBarLinks = [
     { name: 'Home', url: '/' },
     { name: 'Projects', url: '/projects' },
-    { name: 'Blog', url: '/blogs' },
+    { name: 'Blog', url: '/blog' },
     { name: 'Gallery', url: '/gallery' },
     { name: 'About', url: '/about' },
     // { name: 'Portfolio', url: '/portfolio' },
