@@ -35,26 +35,23 @@ steps:
   - number: 2
     title: "Conexión del circuito"
     content: "Conectar los sensores al Arduino según el diagrama proporcionado. Usar resistencias de 10kΩ para los sensores de humedad."
-    code: "
-    // Ejemplo de lectura del sensor
-    const int sensorPin = A0;
-    int moistureLevel = 0;
+    code: |
+      // Ejemplo de lectura del sensor
+      const int sensorPin = A0;
+      int moistureLevel = 0;
 
-    void setup() {
-    Serial.begin(9600);
-    }
+      void setup() {
+        Serial.begin(9600);
+      }
 
-    void loop() {
+      void loop() {
+        moistureLevel = analogRead(sensorPin);
 
-    moistureLevel = analogRead(sensorPin);
+        Serial.print("Humedad: ");
+        Serial.println(moistureLevel);
 
-    Serial.print("Humedad: ");
-
-    Serial.println(moistureLevel);
-
-    delay(1000);
-
-    }"
+        delay(1000);
+      }
   - number: 3
     title: "Programación básica"
     content: "Cargar el firmware inicial para verificar las lecturas de los sensores. Ajustar los valores umbral según el tipo de planta."

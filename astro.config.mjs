@@ -50,7 +50,6 @@ export default defineConfig({
           manualChunks(id) {
             const vendorPackages = [
               'astro-icon',
-              'nodemailer',
               'particles.js',
               'photoswipe',
               'preline',

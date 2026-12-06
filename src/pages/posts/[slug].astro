@@ -1,0 +1,16 @@
+---
+const migratedPosts = new Set([
+    'css-grid-layout-tutorial',
+    'flexbox-guia-completa-diseno-responsive',
+    'menu-navegacion-html-css-hover-efectos',
+    'postgres-backup-restore-guide',
+    'tag-cloud-tutorial',
+]);
+
+const slug = Astro.params.slug;
+if (!slug || !migratedPosts.has(slug)) {
+    return Astro.redirect('/404', 302);
+}
+
+return Astro.redirect(`https://pedrocarranza.com/blog/${slug}`, 301);
+---

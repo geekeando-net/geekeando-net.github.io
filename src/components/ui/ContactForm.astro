@@ -39,7 +39,6 @@ const projectOptions = [
         </div>
     )}
 
-    {/* Agregué el campo email que faltaba en el HTML pero estaba en las props */}
     {fields.includes('email') && (
         <div class="group">
             <label class="mb-1 block text-[11px] font-bold text-neutral-500 group-focus-within:text-amber-500 transition-colors tracking-tighter">
@@ -121,7 +120,8 @@ const projectOptions = [
         try {
             const response = await fetch('/api/contact', {
                 method: 'POST',
-                body: formData
+                body: formData,
+                credentials: 'same-origin'
             });
 
             if (response.ok) {

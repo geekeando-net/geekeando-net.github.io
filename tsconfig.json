@@ -9,7 +9,6 @@
       "@utils/*": ["src/utils/*"],
       "@components/*": ["src/components/*"],
       "@layouts/*": ["src/layouts/*"],
-      "@posts/*": ["src/pages/posts/*"],
       "@styles/*": ["src/assets/styles/*"],
       "@images/*": ["src/assets/images/*"],
       "@gallery/*": ["src/assets/images/gallery/*"],

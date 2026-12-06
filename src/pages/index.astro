@@ -4,26 +4,6 @@ import Layout from '@layouts/Layout.astro';
 import HeroSection from '@/components/Hero.astro';
 import { Icon } from 'astro-icon/components';
 
-// 1. Cargamos todos los archivos Markdown del blog
-const allPostsFile = import.meta.glob('../pages/posts/*.md', { eager: true });
-// 2. Procesamos y ordenamos por fecha (del más reciente al más antiguo)
-const latestPosts = Object.entries(allPostsFile)
-    .map(([filePath, post]: any) => {
-        const slug = filePath.split('/').pop()?.replace('.md', '');
-        const dateValue = post.frontmatter.pubDate 
-            ? new Date(post.frontmatter.pubDate) 
-            : new Date();
-        return {
-            ...post.frontmatter,
-            url: `/posts/${slug}`,
-            // Guardamos el objeto Date real
-            pubDate: dateValue 
-        };
-    })
-    // Ordenamos usando el tiempo en milisegundos
-    .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
-    .slice(0, 3); // <--- Aquí limitamos a los últimos 3
-// Datos de ejemplo para el blog (deberían venir de tu CMS)
 // 1. Obtenemos todos los proyectos dinámicos de la colección
 const allProjects = await getCollection("projects");
 // 2. Definir los destacados (puedes filtrar por los que tengan featured: true en el MD)
@@ -45,15 +25,17 @@ const baseCategories = [
     { id: "music", name: "Music", icon: "mdi:music", description: "Tecnología sonora..." }
 ];
 
-const projectCategories = baseCategories.map(cat => ({
-    ...cat,
-    count: allProjects.filter(p => p.data.category.toLowerCase() === cat.id).length
-}));
+const projectCategories = baseCategories
+    .map(cat => ({
+        ...cat,
+        count: allProjects.filter(p => p.data.category.toLowerCase() === cat.id).length
+    }))
+    .filter(category => category.count > 0);
 
 const stats = {
 	projects: allProjects.length,
 	categories: projectCategories.length,
-	community: 2300
+	community: 'OPEN'
 };
 
 
@@ -74,8 +56,8 @@ const stats = {
                     <p class="mt-2 text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-600">Labs</p>
                 </div>
                 <div class="text-center p-6 group">
-                    <p class="glitch-hover text-4xl font-display font-bold text-emerald-400 transition-transform group-hover:scale-110">{stats.community}+</p>
-                    <p class="mt-2 text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-600">Makers</p>
+                    <p class="glitch-hover text-4xl font-display font-bold text-emerald-400 transition-transform group-hover:scale-110">{stats.community}</p>
+                    <p class="mt-2 text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-600">Open Source</p>
                 </div>
             </div>
         </div>
@@ -100,7 +82,7 @@ const stats = {
 			</div>
 	
 			<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-				{finalProjects.map((project, index) => (
+				{finalProjects.map((project) => (
 					<a href={`/projects/${project.data.category.toLowerCase()}/${project.id}`}
 					   class="group relative flex flex-col h-full rounded-xl border border-neutral-800 bg-neutral-900/40 overflow-hidden hover:border-amber-500/50 transition-all duration-500">
 
@@ -167,69 +149,9 @@ const stats = {
             </div>
         </div>
     </section>
-	<section class="py-20 bg-neutral-950">
-		<div class="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8">
-			<div class="flex items-center gap-4 mb-12">
-				<h2 class="text-xl font-display font-bold text-white uppercase tracking-tighter">
-					Últimas Entradas <span class="text-amber-500">.log</span>
-				</h2>
-				<div class="h-px flex-1 bg-neutral-900"></div>
-				<a href="/blog" class="text-[10px] font-mono text-neutral-500 hover:text-amber-500 uppercase tracking-widest transition-colors">
-					Ver todo_el_archivo [++]
-				</a>
-			</div>
-	
-			<div class="grid gap-8 lg:grid-cols-3">
-				{latestPosts.map((post) => (
-					<article class="group relative flex flex-col bg-neutral-900/20 border border-neutral-800 rounded-xl p-6 hover:bg-neutral-900/40 transition-all duration-300">
-						<div class="flex justify-between items-start mb-4">
-							<span class="text-[9px] font-mono text-amber-500/60 uppercase tracking-widest">
-								[{post.pubDate.toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })}]
-							</span>
-							<Icon name="mdi:text-box-outline" class="h-4 w-4 text-neutral-700 group-hover:text-amber-500 transition-colors" />
-						</div>
-						
-						<h3 class="text-lg font-bold text-neutral-200 group-hover:text-white mb-3 leading-tight">
-							<a href={post.url}>
-								{post.title}
-							</a>
-						</h3>
-						
-						<p class="text-sm text-neutral-500 font-light line-clamp-2 mb-6">
-							{post.description}
-						</p>
-	
-						<div class="mt-auto pt-4 border-t border-neutral-800/50 flex justify-between items-center">
-							<span class="text-[10px] font-mono text-neutral-600 italic">
-								{post.author || 'Pedro Carranza'}
-							</span>
-							<a href={post.url} class="text-[10px] font-mono text-amber-500 opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0 uppercase">
-								Leer_más >>
-							</a>
-						</div>
-						<div class="buffer-bar"></div>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
 </Layout>
 <style>
     /* ... tus estilos anteriores ... */
-	.buffer-bar {
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		height: 2px;
-		width: 0;
-		background: #f59e0b;
-		transition: width 0.5s ease;
-		box-shadow: 0 0 10px #f59e0b;
-	}
-
-	article:hover .buffer-bar {
-		width: 100%;
-	}
     .glitch-hover:hover {
         animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
         text-shadow: 0 0 8px rgba(245, 158, 11, 0.8);

@@ -24,12 +24,12 @@ const stringsAbout = [
 
 const stringsContact = [
     {
-        icon: 'mdi:question-mark-circle-outline',
-        title: 'Base de Conocimiento',
-        text1: 'Consulte todos los artículos de nuestra base de conocimientos.',
+        icon: 'mdi:toolbox-outline',
+        title: 'Proyectos del laboratorio',
+        text1: 'Consulta los proyectos, materiales y bitácoras publicados por Geekeando.',
         text2: '',
         text3: '',
-        link: {href:'#', text:'Visitar guías y tutoriales'},
+        link: {href:'/projects', text:'Explorar proyectos'},
     },
     {
         icon: 'mdi:comment-question-outline',
@@ -37,22 +37,15 @@ const stringsContact = [
         text1: 'Explore nuestras preguntas frecuentes para obtener respuestas rápidas y claras a las dudas más comunes.',
         text2: '',
         text3: '',
-        link: {href:'faq', text:'Visitar FAQ'},
-    },
-    {
-        icon: 'mdi:map-marker-outline',
-        title: 'Visita Nuestras Oficinas',
-        text1: 'GeekEando.',
-        text2: '<i>Av. Siempre Viva 742, Springfield</i>',
-        text3: '',
+        link: {href:'/faq', text:'Visitar FAQ'},
     },
     {
         icon: 'mdi:envelope-open-outline',
-        title: 'Contactenos por correo electrónico',
-        text1: '¿Prefiere la palabra escrita? Envíanos un correo electrónico.',
+        title: 'Contacto directo',
+        text1: 'Para propuestas abiertas o consultas de colaboración, también puedes escribirnos directamente.',
         text2: '',
         text3: '',
-        link: {href:'mailto:draexx@geekeando.net', text:'draexx@geekeando.net'},
+        link: {href:'mailto:lab@geekeando.net', text:'lab@geekeando.net'},
     },
 ];
 export const stringsFAQ = {
