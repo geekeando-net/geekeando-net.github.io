@@ -2,23 +2,23 @@ const stringsAbout = [
     {
         icon: "📌",
         title: 'Nuestra misión',
-        text1: '<b>Informar:</b> Te mantenemos actualizado sobre las últimas novedades del mundo geek, desde videojuegos y anime hasta ciencia ficción y tecnología.',
-        text2: '<b>Crear comunidad:</b> Fomentamos un espacio donde puedas compartir tus intereses, conocer a personas con tus mismas pasiones y participar en conversaciones enriquecedoras.',
-        text3: '<b>Inspirar:</b> Despertamos tu imaginación y te motivamos a explorar nuevos horizontes dentro del universo geek.',
+        text1: '<b>Construir:</b> Documentamos prototipos, componentes y procesos de fabricación.',
+        text2: '<b>Compartir:</b> Publicamos bitácoras reproducibles de electrónica, impresión 3D, papercraft y audio.',
+        text3: '<b>Iterar:</b> Conservamos los aprendizajes de cada experimento para convertirlos en mejores proyectos.',
     },
     {
         icon: "📎",
         title: '¿A quién va dirigido Geekeando?',
-        text1: 'A todos aquellos que sienten curiosidad por el mundo geek y desean ampliar sus conocimientos. Si eres un fanático de los videojuegos, el anime, los cómics, la ciencia ficción o la tecnología, este es tu lugar.',
+        text1: 'A makers, estudiantes, docentes y personas interesadas en aprender mediante prototipos de hardware y fabricación digital.',
         text2: '',
         text3: '',
     },
     {
         icon: "📖",
         title: '¿Qué nos hace únicos?',
-        text1: '<b>Contenido de calidad:</b> Ofrecemos artículos, reseñas y análisis rigurosos y entretenidos.',
-        text2: '<b>Comunidad activa:</b> Nuestra comunidad es un espacio acogedor donde todos son bienvenidos.',
-        text3: '<b>Pasión por lo geek:</b> Nuestro equipo está formado por verdaderos apasionados que comparten tu misma afición.',
+        text1: '<b>Documentación práctica:</b> Cada proyecto reúne materiales, pasos, archivos y aprendizajes.',
+        text2: '<b>Enfoque abierto:</b> Priorizamos recursos reutilizables y referencias transparentes.',
+        text3: '<b>Identidad maker:</b> Conectamos software, electrónica, fabricación y cultura geek.',
     },
 ];
 
@@ -57,48 +57,44 @@ export const stringsFAQ = {
             questions: [
                 {
                     question: "¿Qué es Geekeando?",
-                    answer: "Geekeando es tu portal definitivo sobre cultura geek, tecnología y gaming. Ofrecemos artículos, reviews, tutoriales y comunidad para apasionados del mundo geek."
+                    answer: "Geekeando es un laboratorio maker que documenta proyectos de electrónica, impresión 3D, papercraft, audio y prototipado."
                 },
                 {
                     question: "¿Es gratuito el contenido?",
-                    answer: "¡Sí! Todo nuestro contenido es 100% gratuito. Algunos recursos premium pueden estar disponibles para suscriptores."
+                    answer: "Sí. Los proyectos publicados pueden consultarse sin crear una cuenta ni suscripción."
                 }
             ]
         },
         {
-            id: "cuenta",
-            name: "Cuenta",
-            icon: "mdi:account-cog",
+            id: "proyectos",
+            name: "Proyectos",
+            icon: "mdi:toolbox-outline",
             questions: [
                 {
-                    question: "¿Cómo creo una cuenta?",
-                    answer: "Puedes registrarte haciendo clic en 'Crear cuenta' en el menú superior. Solo necesitas un email válido."
+                    question: "¿Cómo se publica un nuevo proyecto?",
+                    answer: "Los proyectos se documentan con una carpeta propia que contiene portada, pasos, galería y archivos descargables."
+                },
+                {
+                    question: "¿Todos los proyectos incluyen archivos descargables?",
+                    answer: "No. Solo se publican archivos cuando existen, son seguros de compartir y tienen una licencia o autorización adecuada."
                 }
-                ]
+            ]
         },
         {
             id: "contenido",
-            name: "Contenido",
-            icon: "mdi:newspaper",
+            name: "Contacto",
+            icon: "mdi:email-fast-outline",
             questions: [
                 {
-                    question: "¿Con qué frecuencia publican nuevo contenido?",
-                    answer: "Publicamos nuevos artículos diariamente y actualizaciones semanales de nuestras secciones especiales."
-                }
-            ]
-        },
-        {
-            id: "comunidad",
-            name: "Comunidad",
-            icon: "mdi:account-group",
-            questions: [
+                    question: "¿Con qué frecuencia se publican proyectos?",
+                    answer: "No hay una frecuencia automática. Se publica cuando un prototipo cuenta con documentación útil y verificable."
+                },
                 {
-                    question: "¿Cómo puedo unirme a la comunidad?",
-                    answer: "Puedes participar en nuestros foros, unirte a nuestro Discord o seguirnos en redes sociales."
+                    question: "¿Dónde envío una propuesta de colaboración?",
+                    answer: "Usa /uplink para propuestas de proyectos o /contact para consultas generales."
                 }
             ]
         }
-      // Más categorías...
     ]
 };
 export default {
