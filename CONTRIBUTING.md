@@ -10,13 +10,10 @@
 
 Usa exclusivamente pnpm; `pnpm-lock.yaml` es el lockfile oficial.
 
-## Rama `blog-content`
+## Flujo editorial
 
-Esta rama está reservada para contenido editorial. Solo permite cambios dentro de:
+Geekeando publica proyectos y bitácoras maker en `src/content/projects/`. Los artículos técnicos generales pertenecen a De Bits a Bots en `pedrocarranza.com/blog`.
 
-- `src/pages/posts/`
-- `src/assets/images/posts/`
-
-Los cambios técnicos, de diseño y de configuración deben desarrollarse en una rama separada y abrirse como pull request hacia `develop`.
+Los cambios deben desarrollarse en una rama separada y abrirse como pull request hacia `develop`.
 
 No subas `.env`, claves, artefactos de `dist/`, contenido de prueba ni cambios de lockfile hechos con otro gestor.

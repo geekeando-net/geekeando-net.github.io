@@ -39,12 +39,11 @@ src/
 ├── layouts/              # Layouts generales y de artículos
 ├── pages/
 │   ├── api/contact.ts    # Endpoint de contacto
-│   ├── posts/            # Artículos técnicos legados del blog
 │   └── projects/         # Catálogo y detalle de proyectos
 └── utils/                # Navegación, tarjetas y textos
 ```
 
-Los aliases se mantienen en [tsconfig.json](./tsconfig.json). Los más usados son `@`, `@components`, `@layouts`, `@posts`, `@styles`, `@images` y `@authors`.
+Los aliases se mantienen en [tsconfig.json](./tsconfig.json). Los más usados son `@`, `@components`, `@layouts`, `@styles`, `@images` y `@authors`.
 
 ## Rutas públicas
 
@@ -162,14 +161,11 @@ Reglas:
 - No publiques categorías, métricas, direcciones o enlaces que no sean verificables.
 - Elimina cualquier contenido de prueba antes de integrarlo.
 
-## Blog
+## Blog técnico
 
-Los artículos se mantienen temporalmente en `src/pages/posts/`. La rama `blog-content` está reservada para cambios editoriales en:
+Los artículos técnicos de Geekeando fueron migrados a De Bits a Bots en `pedrocarranza.com/blog`.
 
-- `src/pages/posts/`
-- `src/assets/images/posts/`
-
-Los cambios de código deben ir por otra rama hacia `develop`.
+Geekeando conserva redirecciones 301 desde las antiguas rutas `/blog`, `/blogs`, `/tags/*` y `/posts/<slug>`. El contenido nuevo de Geekeando debe enfocarse en proyectos y bitácoras maker bajo `src/content/projects/`.
 
 ## Contribución y operación
 
