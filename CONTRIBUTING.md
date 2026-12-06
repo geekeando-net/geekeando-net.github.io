@@ -7,7 +7,7 @@
 - Instala dependencias con `pnpm install --frozen-lockfile`.
 - Ejecuta la validación completa con `pnpm run build`.
 
-No uses npm ni generes un `package-lock.json`; `pnpm-lock.yaml` es el lockfile oficial.
+Usa exclusivamente pnpm; `pnpm-lock.yaml` es el lockfile oficial.
 
 ## Rama `blog-content`
 
