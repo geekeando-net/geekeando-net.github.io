@@ -45,15 +45,17 @@ const baseCategories = [
     { id: "music", name: "Music", icon: "mdi:music", description: "Tecnología sonora..." }
 ];
 
-const projectCategories = baseCategories.map(cat => ({
-    ...cat,
-    count: allProjects.filter(p => p.data.category.toLowerCase() === cat.id).length
-}));
+const projectCategories = baseCategories
+    .map(cat => ({
+        ...cat,
+        count: allProjects.filter(p => p.data.category.toLowerCase() === cat.id).length
+    }))
+    .filter(category => category.count > 0);
 
 const stats = {
 	projects: allProjects.length,
 	categories: projectCategories.length,
-	community: 2300
+	community: 'OPEN'
 };
 
 
@@ -74,8 +76,8 @@ const stats = {
                     <p class="mt-2 text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-600">Labs</p>
                 </div>
                 <div class="text-center p-6 group">
-                    <p class="glitch-hover text-4xl font-display font-bold text-emerald-400 transition-transform group-hover:scale-110">{stats.community}+</p>
-                    <p class="mt-2 text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-600">Makers</p>
+                    <p class="glitch-hover text-4xl font-display font-bold text-emerald-400 transition-transform group-hover:scale-110">{stats.community}</p>
+                    <p class="mt-2 text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-600">Open Source</p>
                 </div>
             </div>
         </div>
@@ -100,7 +102,7 @@ const stats = {
 			</div>
 	
 			<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-				{finalProjects.map((project, index) => (
+				{finalProjects.map((project) => (
 					<a href={`/projects/${project.data.category.toLowerCase()}/${project.id}`}
 					   class="group relative flex flex-col h-full rounded-xl border border-neutral-800 bg-neutral-900/40 overflow-hidden hover:border-amber-500/50 transition-all duration-500">
 
