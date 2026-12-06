@@ -88,7 +88,9 @@ pnpm install --frozen-lockfile
 pnpm run build
 ```
 
-El runtime de función es Node.js 24 y se configura en [astro.config.mjs](./astro.config.mjs). Los cambios a `develop` deben pasar CI antes de incorporarse.
+El runtime de función es Node.js 24 y se configura en [astro.config.mjs](./astro.config.mjs). El flujo de entrega es `rama de trabajo → develop → main`. Los cambios de `develop` generan el deployment de preview de Vercel. Una vez validados, `develop` se integra a `main` mediante pull request; ese merge activa el deployment de producción.
+
+No hagas push directo a `main`.
 
 No se debe cambiar el gestor ni el lockfile directamente. Para añadir dependencias:
 
