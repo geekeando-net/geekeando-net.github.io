@@ -16,13 +16,13 @@ const stringsServiceTerm = [
     },
     {
         icon: "mdi:account-key",
-        title: '4. Cuentas de Usuario',
-        text: '<p class="text-neutral-400 mb-3">Para acceder a ciertas funciones, deberá crear una cuenta. Usted es responsable de:</p><ul class="text-neutral-400 space-y-2 list-disc pl-5 mb-4"><li>Mantener la confidencialidad de sus credenciales</li><li>Toda actividad que ocurra bajo su cuenta</li><li>Proveer información precisa y actualizada</li></ul><p class="text-neutral-400">Al crear una cuenta, usted acepta recibir correos electrónicos de Geekeando para confirmar su cuenta y proporcionar actualizaciones importantes. Puede cancelar su suscripción en cualquier momento.</p>',
+        title: '4. Contactos y Envíos',
+        text: '<p class="text-neutral-400 mb-3">Geekeando no ofrece cuentas de usuario ni registro. Al usar los formularios, usted debe:</p><ul class="text-neutral-400 space-y-2 list-disc pl-5 mb-4"><li>Proporcionar datos precisos</li><li>No enviar contenido malicioso, spam o material sin autorización</li><li>Limitar la comunicación a consultas y propuestas relacionadas con el laboratorio</li></ul>',
     },
     {
         icon: "mdi:comment-text-multiple",
-        title: '5. Contenido Generado por Usuarios',
-        text: '<p class="text-neutral-400 mb-3">Usted conserva los derechos de cualquier contenido que envíe, pero nos otorga una licencia global para:</p><ul class="text-neutral-400 space-y-2 list-disc pl-5 mb-4"><li>Mostrar, distribuir y modificar su contenido</li><li>Utilizarlo para mejorar nuestros servicios</li></ul><p class="text-neutral-400">No aceptamos contenido ilegal, ofensivo o que infrinja derechos de terceros.</p>',
+        title: '5. Contenido Enviado al Laboratorio',
+        text: '<p class="text-neutral-400 mb-3">Usted conserva los derechos del material enviado mediante los formularios. El envío no concede licencia de publicación.</p><p class="text-neutral-400">No aceptamos contenido ilegal, ofensivo o que infrinja derechos de terceros. Cualquier publicación futura requerirá autorización previa.</p>',
     },
     {
         icon: "mdi:copyright",
@@ -42,7 +42,7 @@ const stringsServiceTerm = [
     {
         icon: "mdi:shield-check",
         title: '9. Cambios en los Términos',
-        text: '<p class="text-neutral-400">Geekeando se reserva el derecho de actualizar o modificar estos Términos en cualquier momento. Le notificaremos de cambios importantes a través de correo electrónico o notificaciones en el Servicio.</p>',
+        text: '<p class="text-neutral-400">Geekeando puede actualizar estos Términos. La fecha y el contenido publicado en esta página constituirán la referencia vigente.</p>',
     },
     {
         icon: "mdi:shield-check",
@@ -80,7 +80,7 @@ const stringPrivacyTerm = [
     {
         icon: "mdi:shield-check",
         title: '6. Cambios en la Política',
-        text: '<p class="text-neutral-400">Geekeando se reserva el derecho de actualizar o modificar esta Política en cualquier momento. Le notificaremos de cambios importantes a través de correo electrónico o notificaciones en el Servicio.</p>',
+        text: '<p class="text-neutral-400">Geekeando puede actualizar esta Política. La fecha y el contenido publicado en esta página constituirán la referencia vigente.</p>',
     },
     {
         icon: "mdi:shield-check",
@@ -95,7 +95,7 @@ const stringPrivacyTerm = [
     {
         icon: "mdi:shield-check",
         title: '9. Cambios en la Política',
-        text: '<p class="text-neutral-400">Geekeando se reserva el derecho de actualizar o modificar esta Política en cualquier momento. Le notificaremos de cambios importantes a través de correo electrónico o notificaciones en el Servicio.</p>',
+        text: '<p class="text-neutral-400">Geekeando puede actualizar esta Política. La fecha y el contenido publicado en esta página constituirán la referencia vigente.</p>',
     },
     {
         icon: "mdi:shield-check",
