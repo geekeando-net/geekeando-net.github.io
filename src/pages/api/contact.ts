@@ -1,13 +1,9 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
-
-const ALLOWED_ORIGINS = new Set([
-    'https://geekeando.net',
-    'https://www.geekeando.net',
-    'https://pedrocarranza.com',
-    'https://www.pedrocarranza.com',
-    'http://localhost:4321',
-]);
+import {
+    getContactCorsHeaders,
+    isAllowedContactOrigin,
+} from '@/lib/contact-policy';
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_MESSAGE_LENGTH = 5000;
@@ -16,26 +12,6 @@ function jsonResponse(body: object, status: number, headers?: Headers) {
     const responseHeaders = new Headers(headers);
     responseHeaders.set('Content-Type', 'application/json; charset=utf-8');
     return new Response(JSON.stringify(body), { status, headers: responseHeaders });
-}
-
-function isAllowedOrigin(request: Request) {
-    const origin = request.headers.get('origin');
-    if (!origin) return false;
-
-    try {
-        return ALLOWED_ORIGINS.has(new URL(origin).origin);
-    } catch {
-        return false;
-    }
-}
-
-function getCorsHeaders(origin: string) {
-    return new Headers({
-        'Access-Control-Allow-Origin': origin,
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-        Vary: 'Origin',
-    });
 }
 
 function escapeHtml(value: string) {
@@ -50,20 +26,20 @@ function escapeHtml(value: string) {
 
 export const OPTIONS: APIRoute = async ({ request }) => {
     const origin = request.headers.get('origin');
-    if (!origin || !isAllowedOrigin(request)) {
+    if (!origin || !isAllowedContactOrigin(origin)) {
         return jsonResponse({ error: 'ORIGIN_NOT_ALLOWED' }, 403);
     }
 
-    return new Response(null, { status: 204, headers: getCorsHeaders(origin) });
+    return new Response(null, { status: 204, headers: getContactCorsHeaders(origin) });
 };
 
 export const POST: APIRoute = async ({ request }) => {
     const origin = request.headers.get('origin');
-    if (!origin || !isAllowedOrigin(request)) {
+    if (!origin || !isAllowedContactOrigin(origin)) {
         return jsonResponse({ error: 'ORIGIN_NOT_ALLOWED' }, 403);
     }
 
-    const headers = getCorsHeaders(origin);
+    const headers = getContactCorsHeaders(origin);
     if (!request.headers.get('content-type')?.startsWith('multipart/form-data')) {
         return jsonResponse({ error: 'INVALID_CONTENT_TYPE' }, 415, headers);
     }

@@ -12,7 +12,8 @@
     "build": "astro check && astro build",
     "astro": "astro",
     "build-icons": "astro-icon generate --icon-set @iconify-json/mdi --output public/icons",
-    "vercel-build": "pnpm run build"
+    "vercel-build": "pnpm run build",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -38,7 +39,8 @@
     "astro-icon": "^1.1.5",
     "autoprefixer": "^10.4.21",
     "tailwindcss": "^4.3.3",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
   },
   "pnpm": {
     "overrides": {
