@@ -4,6 +4,8 @@ import { Resend } from 'resend';
 const ALLOWED_ORIGINS = new Set([
     'https://geekeando.net',
     'https://www.geekeando.net',
+    'https://pedrocarranza.com',
+    'https://www.pedrocarranza.com',
     'http://localhost:4321',
 ]);
 const MAX_NAME_LENGTH = 120;
