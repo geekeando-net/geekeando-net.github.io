@@ -2,6 +2,7 @@
   "name": "geekeando",
   "type": "module",
   "version": "3.0.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": "24.x"
   },
@@ -12,7 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "build-icons": "astro-icon generate --icon-set @iconify-json/mdi --output public/icons",
-    "vercel-build": "astro build"
+    "vercel-build": "pnpm run build"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
@@ -25,7 +26,6 @@
     "@vercel/analytics": "^1.6.1",
     "@vercel/speed-insights": "^1.3.1",
     "astro": "^7.2.2",
-    "nodemailer": "^9.0.5",
     "particles.js": "^2.0.0",
     "photoswipe": "^5.4.4",
     "preline": "^4.2.0",
@@ -37,7 +37,6 @@
   "devDependencies": {
     "@iconify-json/mdi": "^1.2.3",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/nodemailer": "^6.4.24",
     "astro-icon": "^1.1.5",
     "autoprefixer": "^10.4.21",
     "tailwindcss": "^4.3.3"
