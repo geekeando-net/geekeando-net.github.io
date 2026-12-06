@@ -2,10 +2,11 @@
 layout: '../../layouts/PostLayout.astro'
 title: 'Nube de Etiquetas con HTML y CSS'
 pubDate: '2024-12-15'
-description: 'En el vasto mundo del diseño web, los datos a menudo necesitan más que simples listas para capturar la atención del usuario. Las nubes de etiquetas son una solución creativa y visualmente impactante que transforma conjuntos de palabras clave en una composición dinámica y atractiva. Ya sea que estés trabajando en un blog, un portafolio, o una plataforma de contenidos, dominar la técnica de crear nubes de etiquetas puede elevar significativamente la experiencia visual de tu sitio web.
+description: >-
+  En el vasto mundo del diseño web, los datos a menudo necesitan más que simples listas para capturar la atención del usuario.
+  Las nubes de etiquetas son una solución creativa y visualmente impactante.
 
-En este tutorial, nos sumergiremos en el arte de diseñar nubes de etiquetas utilizando únicamente HTML y CSS. Aprenderás a crear componentes interactivos que no solo organizan información, sino que también añaden una capa de diseño y engagement a tu interfaz. Desde la estructura básica hasta efectos de hover sofisticados, te guiaremos paso a paso para construir una nube de etiquetas que sea tanto funcional como visualmente impresionante.
-'
+  En este tutorial, aprenderás a diseñar nubes de etiquetas con HTML y CSS, desde su estructura básica hasta efectos de hover sofisticados.
 author: 'Draexx'
 image:
     url: '../src/assets/images/posts/tag-cloud-tutorial.png'

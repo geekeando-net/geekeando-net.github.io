@@ -3,7 +3,7 @@
 ## Entorno
 
 - Node.js 24
-- pnpm 12.26.0
+- pnpm 10.28.1
 - Instala dependencias con `pnpm install --frozen-lockfile`.
 - Ejecuta la validación completa con `pnpm run build`.
 

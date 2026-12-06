@@ -2,8 +2,11 @@
 layout: '../../layouts/PostLayout.astro'
 title: 'Flexbox: Revolucionando el Diseño de Layouts en CSS'
 pubDate: '2024-12-18'
-description: 'En el mundo del desarrollo web moderno, crear diseños flexibles y responsivos es más que una necesidad: es un arte. Flexbox (Flexible Box Layout) es la solución definitiva para los desafíos de diseño que los desarrolladores enfrentan día a día. Este poderoso módulo de CSS ha transformado la forma en que construimos interfaces web, ofreciendo un control sin precedentes sobre la distribución, alineación y dimensionamiento de elementos.
-Imagina poder crear layouts complejos con solo unas pocas líneas de código. Visualiza diseños que se adaptan perfectamente a diferentes tamaños de pantalla sin complicados cálculos o múltiples media queries. Flexbox no es solo una herramienta, es una revolución en el diseño web que simplifica lo complejo y hace posible lo que antes parecía imposible.'
+description: >-
+  En el mundo del desarrollo web moderno, crear diseños flexibles y responsivos es más que una necesidad: es un arte.
+  Flexbox transforma la distribución y alineación de elementos con un control simple y predecible.
+
+  Aprende a crear layouts complejos que se adaptan a distintos tamaños de pantalla sin cálculos extensos ni múltiples media queries.
 author: 'Draexx'
 image:
     url: '../src/assets/images/posts/flexbox-guia-completa-diseno-responsive.png'
