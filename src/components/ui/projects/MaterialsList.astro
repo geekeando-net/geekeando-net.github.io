@@ -1,13 +1,6 @@
 ---
-const { items, category } = Astro.props;
+const { items } = Astro.props;
 import { Icon } from 'astro-icon/components';
-
-const categoryIcons = {
-    Arduino: "mdi:chip",
-    "Paper Craft": "mdi:paper-cut-vertical",
-    "3D Print": "mdi:printer-3d",
-    Music: "mdi:music"
-};
 ---
 <div class="space-y-4">
   <div class="flex items-center gap-2 text-amber-500 mb-4">
@@ -22,7 +15,18 @@ const categoryIcons = {
             <div class="p-2 rounded bg-neutral-800 text-neutral-500 group-hover:text-amber-500 transition-colors">
                 <Icon name="mdi:package-variant-closed" class="h-4 w-4" />
             </div>
-            <span class="text-sm text-neutral-300 font-medium">{item.name}</span>
+            {item.link && item.link !== '#' ? (
+              <a
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-neutral-300 font-medium hover:text-amber-500 transition-colors"
+              >
+                {item.name}
+              </a>
+            ) : (
+              <span class="text-sm text-neutral-300 font-medium">{item.name}</span>
+            )}
         </div>
         <span class="text-xs font-mono font-bold text-amber-500 bg-amber-500/10 px-2 py-1 rounded">
           x{item.quantity}
