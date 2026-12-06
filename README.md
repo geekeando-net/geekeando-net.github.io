@@ -53,7 +53,6 @@ Los aliases se mantienen en [tsconfig.json](./tsconfig.json). Los más usados so
 - `/blogs`: redirección permanente a `/blog`.
 - `/contact`: contacto general.
 - `/uplink`: contacto prioritario para colaboraciones y proyectos.
-- `/contacto`: compatibilidad legacy con redirección a `/uplink`.
 - `/projects`: catálogo; las categorías sin proyectos no se publican.
 
 ## Contacto
