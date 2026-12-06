@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Layout from "@layouts/Layout.astro";
 import ProjectHeader from "@/components/ui/projects/ProjectHeader.astro";
 import MaterialsList from "@/components/ui/projects/MaterialsList.astro";
@@ -28,6 +28,8 @@ const { entry } = Astro.props;
 if (!entry) return Astro.redirect('/404');
 
 const pData = entry.data;
+const { Content } = await render(entry);
+const hasProjectBody = Boolean(entry.body?.trim());
 
 // Obtener proyectos relacionados (misma categoría, distinto slug)
 const allProjects = await getCollection('projects');
@@ -40,8 +42,7 @@ const relatedProjects = allProjects
 const dynamicDownloads = pData.downloadFiles?.map(file => ({
     name: file.name,
     type: file.type || file.file.split('.').pop()?.toUpperCase(),
-    link: file.file, // Astro resolverá esta ruta relativa
-    size: "DETECTOR_PENDIENTE" // Opcional: podrías añadir el tamaño manualmente en el MD
+    link: file.file
 })) || [];
 
 // Mantenemos tus links externos si existen (STL o Repo)
@@ -94,6 +95,17 @@ const allDownloads = [...dynamicDownloads, ...externalLinks];
                     </section>
                 )}
 
+                {hasProjectBody && (
+                    <section class="border-y border-neutral-900 py-10">
+                        <h2 class="text-[10px] text-neutral-600 mb-6 flex items-center gap-2 italic">
+                            <span class="w-8 h-px bg-neutral-800"></span> PROJECT_BRIEF
+                        </h2>
+                        <div class="max-w-none prose prose-invert prose-headings:font-display prose-headings:text-white prose-a:text-amber-500 prose-strong:text-neutral-200">
+                            <Content />
+                        </div>
+                    </section>
+                )}
+
                 {/* Guía de Ensamblaje */}
                 {pData.steps && pData.steps.length > 0 && (
                     <section class="pt-12 border-t border-neutral-900">
@@ -112,7 +124,9 @@ const allDownloads = [...dynamicDownloads, ...externalLinks];
                     </section>
                 )}
 
-                <ProjectsTips tips={pData.tips} />
+                {pData.tips && pData.tips.length > 0 && (
+                    <ProjectsTips tips={pData.tips} />
+                )}
 
                 {/* Proyectos Relacionados */}
                 {relatedProjects.length > 0 && (
@@ -135,22 +149,26 @@ const allDownloads = [...dynamicDownloads, ...externalLinks];
             <aside class="lg:col-span-4 space-y-8">
                 <div class="sticky top-24 space-y-8">
                     
-                    <div class="border border-neutral-800 bg-neutral-900/20 p-8">
-                        <h3 class="text-xs font-black text-white mb-6 flex items-center gap-2 tracking-widest">
-                            <Icon name="mdi:memory" class="h-4 w-4 text-amber-500" />
-                            BOM_LIST
-                        </h3>
-                        <MaterialsList items={pData.materials || []} />
-                    </div>
+                    {pData.materials && pData.materials.length > 0 && (
+                        <div class="border border-neutral-800 bg-neutral-900/20 p-8">
+                            <h3 class="text-xs font-black text-white mb-6 flex items-center gap-2 tracking-widest">
+                                <Icon name="mdi:memory" class="h-4 w-4 text-amber-500" />
+                                BOM_LIST
+                            </h3>
+                            <MaterialsList items={pData.materials} />
+                        </div>
+                    )}
 
-                    <section class="border border-neutral-800 bg-black/40 p-8 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-16 h-16 bg-amber-500/5 -rotate-45 translate-x-8 -translate-y-8"></div>
-                        <h3 class="text-xs font-black text-white mb-6 flex items-center gap-2 tracking-widest">
-                            <Icon name="mdi:cloud-download" class="h-4 w-4 text-amber-500" />
-                            DOWNLOAD_CENTER
-                        </h3>
-                        <DownloadsSection files={allDownloads} />
-                    </section>
+                    {allDownloads.length > 0 && (
+                        <section class="border border-neutral-800 bg-black/40 p-8 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-amber-500/5 -rotate-45 translate-x-8 -translate-y-8"></div>
+                            <h3 class="text-xs font-black text-white mb-6 flex items-center gap-2 tracking-widest">
+                                <Icon name="mdi:cloud-download" class="h-4 w-4 text-amber-500" />
+                                DOWNLOAD_CENTER
+                            </h3>
+                            <DownloadsSection files={allDownloads} />
+                        </section>
+                    )}
 
                     <section class="p-6 border border-neutral-900">
                         <div class="flex justify-between gap-4">
