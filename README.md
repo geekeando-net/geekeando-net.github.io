@@ -21,7 +21,9 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-El sitio local usa Astro con el servicio de imágenes passthrough. Para validar exactamente antes de publicar:
+El sitio local usa Astro con el servicio de imágenes passthrough. El adaptador Vercel no implementa `astro preview`; para inspeccionar el SSR local usa `pnpm run dev`.
+
+Para validar exactamente antes de publicar:
 
 ```sh
 pnpm run build

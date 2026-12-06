@@ -10,7 +10,6 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview",
     "astro": "astro",
     "build-icons": "astro-icon generate --icon-set @iconify-json/mdi --output public/icons",
     "vercel-build": "pnpm run build"
