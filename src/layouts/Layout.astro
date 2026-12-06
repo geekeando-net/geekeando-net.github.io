@@ -2,6 +2,8 @@
 import '../styles/global.css'
 import NavHeader from '@components/NavHeaderMenu.astro'
 import FooterSection from '@components/FooterSection.astro'
+import Analytics from '@vercel/analytics/astro'
+import SpeedInsights from '@vercel/speed-insights/astro'
 ---
 
 <!doctype html>
@@ -34,6 +36,7 @@ import FooterSection from '@components/FooterSection.astro'
 			}
 		</style>
 		<script>import "preline";</script>
-		
+		<Analytics />
+		<SpeedInsights />
 	</body>
 </html>
