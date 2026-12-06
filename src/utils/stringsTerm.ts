@@ -161,7 +161,7 @@ const stringsCookiesTerm = [
     {
         icon: "mdi:account-group",
         title: '4. Cookies de terceros',
-        text: '<p class="text-neutral-400 mb-3">Algunas cookies son colocadas por servicios de terceros que aparecen en nuestras páginas:</p><ul class="text-neutral-400 space-y-2 list-disc pl-5 mb-4"><li><strong>Google Analytics:</strong> Para analizar el uso del sitio (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Política de Privacidad</a>)</li><li><strong>YouTube:</strong> Para incrustar videos (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Política de Privacidad</a>)</li><li><strong>Redes sociales:</strong> Para compartir contenido (<a href="https://www.facebook.com/policies/cookies/" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Ejemplo Facebook</a>)</li></ul>',
+        text: '<p class="text-neutral-400 mb-3">El sitio puede utilizar medición técnica de Vercel para conocer tráfico agregado, errores y rendimiento. Esta medición no se utiliza para vender datos ni crear perfiles publicitarios.</p><p class="text-neutral-400">Los enlaces a redes sociales o servicios externos conservan sus propias políticas de privacidad.</p>',
     },
     {
         icon: "mdi:update",
